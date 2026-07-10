@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Esther</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff7fb;
+      background:
+        radial-gradient(circle at top, rgba(255, 141, 209, 0.28), transparent 30%),
+        linear-gradient(135deg, #180f1a 0%, #0d1018 50%, #1b0f1b 100%);
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      position: relative;
+    }
+
+    .floating-layer, .petal-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart, .petal {
+      position: absolute;
+      opacity: 0;
+      animation: drift linear forwards;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.3));
+    }
+
+    .heart {
+      color: #ff8fd1;
+      font-size: 22px;
+      animation-duration: 7s;
+    }
+
+    .petal {
+      color: #ff6fb0;
+      font-size: 18px;
+      animation-duration: 9s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.9; }
+      100% { transform: translate3d(var(--x), 110vh, 0) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(760px, 100%);
+      background: rgba(24, 14, 22, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 143, 209, 0.25);
+      border-radius: 28px;
+      padding: 34px 28px;
+      box-shadow: 0 25px 70px rgba(255, 143, 209, 0.16);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255, 143, 209, 0.18), transparent 40%, rgba(255, 143, 209, 0.12));
+      z-index: -1;
+      animation: glow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { transform: scale(1); opacity: 0.8; }
+      to { transform: scale(1.01); opacity: 1; }
+    }
+
+    .rose-icon {
+      font-size: 44px;
+      margin-bottom: 10px;
+      animation: sway 3s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3vw, 2.7rem);
+      color: #ff8fd1;
+      margin-bottom: 8px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .subtitle {
+      color: #f3d6e7;
+      margin-bottom: 20px;
+      animation: fadeUp 1.1s ease both;
+    }
+
+    .message {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s ease;
+      text-align: left;
+      line-height: 1.8;
+      margin: 18px 0;
+      padding: 16px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid #ff8fd1;
+      border-radius: 12px;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      color: #ffb0dc;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 6px 0;
+      color: #f8e8f0;
+    }
+
+    .button-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #ff83c9, #ff5aa8);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(255, 90, 168, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeUp 1.2s ease both;
+    }
+
+    button:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(255, 90, 168, 0.35);
+    }
+
+    .signature {
+      margin-top: 10px;
+      font-style: italic;
+      color: #ffc7e5;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 28px 18px; }
+      button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-layer" id="heartLayer"></div>
+  <div class="petal-layer" id="petalLayer"></div>
+
+  <main class="card">
+    <div class="rose-icon">🌹</div>
+    <h1>Esther</h1>
+    <p class="subtitle">You are the love of my life, and I’m sorry.</p>
+
+    <div class="message show">
+      <h2>My apology</h2>
+      <p>Esther, I know I caused you pain, and I do not take that lightly. What I said and did was thoughtless, and I understand why it wounded you. I am not here to defend myself, only to acknowledge my mistake and speak with honesty.</p>
+    </div>
+
+    <div class="message" id="msg2">
+      <h2>What you mean to me</h2>
+      <p>You are not just important to me; you are deeply woven into the person I am becoming. Your presence has brought warmth, clarity, and meaning into my life, and I would be a fool to take that for granted. I never want to lose the chance to be better for you.</p>
+    </div>
+
+    <div class="message" id="msg3">
+      <h2>What I want to do better</h2>
+      <p>I want to be more thoughtful, more patient, and more intentional in the way I love you. I want to listen with care, speak with maturity, and earn back the trust I failed to protect. If you need space, I will respect it. If you are willing to hear me out, I will be here with humility.</p>
+      <p class="signature">— Vono</p>
+    </div>
+
+    <div class="button-row">
+      <button id="openButton" onclick="revealMore()">Read my apology 💗</button>
+    </div>
+  </main>
+
+  <script>
+    function addFloating(type, className) {
+      const el = document.createElement('div');
+      el.className = className;
+      el.innerHTML = type === 'heart' ? '💗' : '🌸';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = '-20px';
+      el.style.setProperty('--x', (Math.random() * 40 - 20) + 'px');
+      el.style.animationDuration = (Math.random() * 2 + 5) + 's';
+      el.style.fontSize = (Math.random() * 6 + 16) + 'px';
+      (type === 'heart' ? heartLayer : petalLayer).appendChild(el);
+      setTimeout(() => el.remove(), 9000);
+    }
+
+    const heartLayer = document.getElementById('heartLayer');
+    const petalLayer = document.getElementById('petalLayer');
+
+    setInterval(() => addFloating('heart', 'heart'), 350);
+    setInterval(() => addFloating('petal', 'petal'), 500);
+
+    function revealMore() {
+      const button = document.getElementById('openButton');
+      button.textContent = 'I’m here for you 🌹';
+      button.disabled = true;
+
+      setTimeout(() => document.getElementById('msg2').classList.add('show'), 250);
+      setTimeout(() => document.getElementById('msg3').classList.add('show'), 900);
+    }
+  </script>
+</body>
+</html>
